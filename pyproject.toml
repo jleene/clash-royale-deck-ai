@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clash-vae"
+version = "1.0.0"
+description = "Clash Royale deck generation with a variational autoencoder"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+authors = [{ name = "Jules Leene" }]
+dependencies = [
+    "tensorflow>=2.16,<2.19",
+    "numpy",
+    "pandas",
+    "scikit-learn",
+]
+
+[project.optional-dependencies]
+notebook = ["jupyter", "matplotlib", "scipy"]
+dev = ["pytest", "ruff"]
+
+[project.scripts]
+clash-vae = "clash_vae.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E741"]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*" = ["E402", "E501"]

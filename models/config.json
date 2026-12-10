@@ -1,0 +1,19 @@
+{
+  "train": {
+    "n_games": 300000,
+    "latent_dim": 16,
+    "beta_max": 1.0,
+    "vae_epochs": 20,
+    "warmup_epochs": 5,
+    "matchup_epochs": 10,
+    "batch_size": 512,
+    "n_opponents": 2000,
+    "seed": 42
+  },
+  "metrics": {
+    "guide_auc_test": 0.6278,
+    "vae_recall8_test": 0.7015,
+    "vae_val_recon": 13.2871,
+    "vae_val_kl": 5.3552
+  }
+}
